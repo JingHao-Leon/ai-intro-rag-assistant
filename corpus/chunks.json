@@ -1,0 +1,422 @@
+[
+  {
+    "chunk_id": "01_KNN算法::sec0001::chunk000",
+    "source": "01_KNN算法.md",
+    "page": 1,
+    "text": "K 近邻算法（KNN）",
+    "hash": "9f1ab452"
+  },
+  {
+    "chunk_id": "01_KNN算法::sec0002::chunk000",
+    "source": "01_KNN算法.md",
+    "page": 2,
+    "text": "基本概念\nK 近邻（K-Nearest Neighbors, KNN）是一种简单直观的监督学习算法，可用于分类和回归任务。其核心思想是：给定一个待预测样本，在训练数据集中找到与其距离最近的 K 个样本，根据这 K 个样本的标签进行投票（分类）或平均（回归）来得出预测结果。",
+    "hash": "2b61cbc6"
+  },
+  {
+    "chunk_id": "01_KNN算法::sec0003::chunk000",
+    "source": "01_KNN算法.md",
+    "page": 3,
+    "text": "距离度量\n常用的距离度量包括：\n- 欧氏距离（Euclidean Distance）：两点之间的直线距离，对尺度敏感\n- 曼哈顿距离（Manhattan Distance）：两点在坐标轴上的绝对距离之和\n- 余弦相似度（Cosine Similarity）：衡量两个向量方向的相似程度",
+    "hash": "16072b6c"
+  },
+  {
+    "chunk_id": "01_KNN算法::sec0004::chunk000",
+    "source": "01_KNN算法.md",
+    "page": 4,
+    "text": "K 值选择\nK 值是 KNN 中最重要的超参数：\n- K 太小：模型对噪声敏感，容易过拟合\n- K 太大：模型过于平滑，可能欠拟合\n- 常用方法：通过交叉验证选择最优 K 值，常见取值范围为 1 到 20",
+    "hash": "e7f92bfe"
+  },
+  {
+    "chunk_id": "01_KNN算法::sec0005::chunk000",
+    "source": "01_KNN算法.md",
+    "page": 5,
+    "text": "优缺点\n优点：思想简单、无需训练、易于理解和实现\n缺点：计算复杂度高（需计算与所有训练样本的距离）、对高维数据和类别不平衡敏感、需要特征归一化",
+    "hash": "b2bdda0b"
+  },
+  {
+    "chunk_id": "01_KNN算法::sec0006::chunk000",
+    "source": "01_KNN算法.md",
+    "page": 6,
+    "text": "应用场景\nKNN 常用于推荐系统、文本分类、图像识别等场景，是入门机器学习最经典的算法之一。",
+    "hash": "aca57f32"
+  },
+  {
+    "chunk_id": "02_神经网络基础::sec0001::chunk000",
+    "source": "02_神经网络基础.md",
+    "page": 1,
+    "text": "神经网络基础",
+    "hash": "01f6af9e"
+  },
+  {
+    "chunk_id": "02_神经网络基础::sec0002::chunk000",
+    "source": "02_神经网络基础.md",
+    "page": 2,
+    "text": "生物神经元与人工神经元\n人工神经网络（Artificial Neural Network, ANN）的灵感来源于生物神经元。一个生物神经元由树突、细胞体和轴突组成；对应地，一个人工神经元接收多个输入 $x_1, x_2, ..., x_n$，每个输入有权重 $w_i$，加上偏置 $b$，通过激活函数 $f$ 得到输出。",
+    "hash": "c2948816"
+  },
+  {
+    "chunk_id": "02_神经网络基础::sec0003::chunk000",
+    "source": "02_神经网络基础.md",
+    "page": 3,
+    "text": "感知机\n感知机（Perceptron）是最简单的人工神经元，由 Frank Rosenblatt 在 1958 年提出。其数学表示为：\n$$y = f\\left(\\sum_{i=1}^{n} w_i x_i + b\\right)$$\n其中 $f$ 是阶跃函数。感知机只能解决线性可分问题，不能解决 XOR 问题。",
+    "hash": "58416afb"
+  },
+  {
+    "chunk_id": "02_神经网络基础::sec0004::chunk000",
+    "source": "02_神经网络基础.md",
+    "page": 4,
+    "text": "多层感知机\n为了解决非线性问题，将多个感知机堆叠形成多层感知机（MLP）。典型的 MLP 包含输入层、若干隐藏层和输出层。",
+    "hash": "7d139354"
+  },
+  {
+    "chunk_id": "02_神经网络基础::sec0005::chunk000",
+    "source": "02_神经网络基础.md",
+    "page": 5,
+    "text": "激活函数\n常用激活函数包括：\n- Sigmoid：$f(x) = \\frac{1}{1 + e^{-x}}$，将输出压缩到 (0,1)\n- Tanh：$f(x) = \\tanh(x)$，将输出压缩到 (-1,1)\n- ReLU：$f(x) = \\max(0, x)$，计算简单、缓解梯度消失，是目前最常用的激活函数\n- Softmax：常用于多分类输出层",
+    "hash": "5393b4a2"
+  },
+  {
+    "chunk_id": "02_神经网络基础::sec0006::chunk000",
+    "source": "02_神经网络基础.md",
+    "page": 6,
+    "text": "反向传播\n反向传播（Backpropagation）是训练神经网络的核心算法，通过链式法则计算损失函数对每个参数的梯度，然后用梯度下降法更新参数：\n$$w \\leftarrow w - \\eta \\frac{\\partial L}{\\partial w}$$",
+    "hash": "359da579"
+  },
+  {
+    "chunk_id": "02_神经网络基础::sec0007::chunk000",
+    "source": "02_神经网络基础.md",
+    "page": 7,
+    "text": "梯度下降\n梯度下降（Gradient Descent）的三种形式：\n- 批量梯度下降（BGD）：每次用全部数据计算梯度\n- 随机梯度下降（SGD）：每次用一个样本\n- 小批量梯度下降（Mini-batch GD）：每次用一小批样本，是实际训练中最常用的",
+    "hash": "6f042a71"
+  },
+  {
+    "chunk_id": "03_CNN卷积神经网络::sec0001::chunk000",
+    "source": "03_CNN卷积神经网络.md",
+    "page": 1,
+    "text": "卷积神经网络（CNN）",
+    "hash": "02d0d3f8"
+  },
+  {
+    "chunk_id": "03_CNN卷积神经网络::sec0002::chunk000",
+    "source": "03_CNN卷积神经网络.md",
+    "page": 2,
+    "text": "为什么需要 CNN\n传统全连接神经网络处理图像时参数量过大（如 224×224 的图像输入层就有 5 万参数），且忽略了像素的空间局部相关性。卷积神经网络（Convolutional Neural Network, CNN）通过局部连接和权值共享大幅减少参数量。",
+    "hash": "7756bc04"
+  },
+  {
+    "chunk_id": "03_CNN卷积神经网络::sec0003::chunk000",
+    "source": "03_CNN卷积神经网络.md",
+    "page": 3,
+    "text": "卷积层\n卷积层使用卷积核（filter/kernel）在输入图像上滑动，提取局部特征。每个卷积核学习一种特征（如边缘、纹理、形状）。卷积运算：\n$$y_{i,j} = \\sum_{m,n} x_{i+m, j+n} \\cdot w_{m,n} + b$$",
+    "hash": "7a0135d7"
+  },
+  {
+    "chunk_id": "03_CNN卷积神经网络::sec0004::chunk000",
+    "source": "03_CNN卷积神经网络.md",
+    "page": 4,
+    "text": "池化层\n池化层用于下采样，降低特征图尺寸，减少计算量，增强平移不变性。常用池化：\n- 最大池化（Max Pooling）：取窗口内最大值\n- 平均池化（Average Pooling）：取窗口内平均值",
+    "hash": "0d6ec960"
+  },
+  {
+    "chunk_id": "03_CNN卷积神经网络::sec0005::chunk000",
+    "source": "03_CNN卷积神经网络.md",
+    "page": 5,
+    "text": "经典 CNN 架构\nLeNet-5（1998）：最早的 CNN，用于手写数字识别\nAlexNet（2012）：ImageNet 冠军，引入了 ReLU 和 Dropout\nVGG（2014）：使用 3×3 小卷积核堆叠，结构简洁\nResNet（2015）：引入残差连接，解决深层网络梯度消失问题",
+    "hash": "54fb5327"
+  },
+  {
+    "chunk_id": "03_CNN卷积神经网络::sec0006::chunk000",
+    "source": "03_CNN卷积神经网络.md",
+    "page": 6,
+    "text": "应用场景\nCNN 广泛应用于图像分类、目标检测（YOLO）、图像分割、人脸识别、医学影像等任务。",
+    "hash": "8463d343"
+  },
+  {
+    "chunk_id": "04_Transformer注意力机制::sec0001::chunk000",
+    "source": "04_Transformer注意力机制.md",
+    "page": 1,
+    "text": "Transformer 与注意力机制",
+    "hash": "b3d8306c"
+  },
+  {
+    "chunk_id": "04_Transformer注意力机制::sec0002::chunk000",
+    "source": "04_Transformer注意力机制.md",
+    "page": 2,
+    "text": "注意力机制\n注意力机制（Attention Mechanism）模仿人类视觉的注意力分配，让模型在处理序列时聚焦于最相关的部分。其核心公式为：\n$$\\text{Attention}(Q, K, V) = \\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$$\n其中 Q、K、V 分别表示 Query、Key、Value 向量，$d_k$ 是 Key 的维度，用于缩放防止点积过大。",
+    "hash": "7a87a0c9"
+  },
+  {
+    "chunk_id": "04_Transformer注意力机制::sec0003::chunk000",
+    "source": "04_Transformer注意力机制.md",
+    "page": 3,
+    "text": "自注意力\n自注意力（Self-Attention）是注意力机制的特例，Q、K、V 来自同一个序列，让序列内部的不同位置互相\"看到\"对方，捕获长距离依赖关系。",
+    "hash": "d2b82e55"
+  },
+  {
+    "chunk_id": "04_Transformer注意力机制::sec0004::chunk000",
+    "source": "04_Transformer注意力机制.md",
+    "page": 4,
+    "text": "Transformer 架构\nTransformer 由 Google 在 2017 年的论文《Attention Is All You Need》中提出，完全基于注意力机制，抛弃了 RNN 的循环结构。其核心组件包括：\n- 多头注意力（Multi-Head Attention）：并行多个注意力头，捕获不同子空间的特征\n- 前馈神经网络（FFN）：对每个位置做非线性变换\n- 残差连接 + Layer Normalization：稳定训练\n- 位置编码（Positional Encoding）：注入位置信息",
+    "hash": "7a0ac234"
+  },
+  {
+    "chunk_id": "04_Transformer注意力机制::sec0005::chunk000",
+    "source": "04_Transformer注意力机制.md",
+    "page": 5,
+    "text": "编码器-解码器\nTransformer 由编码器和解码器组成：\n- 编码器：处理输入序列\n- 解码器：生成输出序列，每个位置只能看到之前的位置（Masked Attention）",
+    "hash": "2241be59"
+  },
+  {
+    "chunk_id": "04_Transformer注意力机制::sec0006::chunk000",
+    "source": "04_Transformer注意力机制.md",
+    "page": 6,
+    "text": "大模型时代\nTransformer 是现代大语言模型（GPT、BERT、Llama、DeepSeek、Qwen）的核心架构。GPT 系列只使用解码器，BERT 只使用编码器，T5 同时使用两者。",
+    "hash": "64a435ac"
+  },
+  {
+    "chunk_id": "04_Transformer注意力机制::sec0007::chunk000",
+    "source": "04_Transformer注意力机制.md",
+    "page": 7,
+    "text": "与 RNN 对比\nTransformer 可以并行训练，RNN 必须串行\nTransformer 长距离依赖能力强（任意位置直接相连），RNN 容易遗忘远距离信息\nTransformer 计算复杂度是 $O(n^2)$，RNN 是 $O(n)$",
+    "hash": "f9a0f569"
+  },
+  {
+    "chunk_id": "05_大语言模型LLM::sec0001::chunk000",
+    "source": "05_大语言模型LLM.md",
+    "page": 1,
+    "text": "大语言模型（LLM）",
+    "hash": "1eef8e11"
+  },
+  {
+    "chunk_id": "05_大语言模型LLM::sec0002::chunk000",
+    "source": "05_大语言模型LLM.md",
+    "page": 2,
+    "text": "什么是 LLM\n大语言模型（Large Language Model, LLM）是在海量文本数据上预训练的深度学习模型，参数量通常从数十亿到数千亿不等，具备强大的自然语言理解和生成能力。代表性模型包括 GPT、Claude、Llama、Qwen、DeepSeek 等。",
+    "hash": "f351277f"
+  },
+  {
+    "chunk_id": "05_大语言模型LLM::sec0003::chunk000",
+    "source": "05_大语言模型LLM.md",
+    "page": 3,
+    "text": "预训练\n预训练（Pretraining）指在大规模无标注文本上通过自监督学习训练模型。常见任务：\n- 因果语言建模（Causal LM）：预测下一个 token，GPT 系列采用\n- 掩码语言建模（Masked LM）：预测被遮盖的 token，BERT 采用",
+    "hash": "52d6d547"
+  },
+  {
+    "chunk_id": "05_大语言模型LLM::sec0004::chunk000",
+    "source": "05_大语言模型LLM.md",
+    "page": 4,
+    "text": "微调\n微调（Fine-tuning）是在预训练模型基础上用特定任务的小规模数据继续训练，使模型适配下游任务。常见方法：\n- 全参数微调：更新所有参数，效果好但成本高\n- LoRA：低秩适配，只训练少量参数\n- QLoRA：4-bit 量化 + LoRA，进一步降低成本",
+    "hash": "84a09132"
+  },
+  {
+    "chunk_id": "05_大语言模型LLM::sec0005::chunk000",
+    "source": "05_大语言模型LLM.md",
+    "page": 5,
+    "text": "涌现能力\n当模型规模超过某个阈值后，会\"涌现\"出小模型没有的能力，如：\n- 上下文学习（In-context Learning）\n- 思维链推理（Chain-of-Thought）\n- 指令遵循（Instruction Following）",
+    "hash": "cc553332"
+  },
+  {
+    "chunk_id": "05_大语言模型LLM::sec0006::chunk000",
+    "source": "05_大语言模型LLM.md",
+    "page": 6,
+    "text": "主流 LLM 简介\nGPT-4（OpenAI）：闭源、能力强\nClaude（Anthropic）：长文本处理优秀\nLlama（Meta）：开源代表\nQwen（阿里）：中文支持好\nDeepSeek（深度求索）：推理能力强，开源\n文心一言（百度）：中文场景",
+    "hash": "681807e9"
+  },
+  {
+    "chunk_id": "05_大语言模型LLM::sec0007::chunk000",
+    "source": "05_大语言模型LLM.md",
+    "page": 7,
+    "text": "局限性\n幻觉（Hallucination）：可能生成看似合理但错误的内容\n知识截止：训练数据有截止日期，不知道之后的事\n上下文长度限制：无法处理超长文本\n推理能力有限：复杂数学/逻辑仍可能出错",
+    "hash": "92e89df3"
+  },
+  {
+    "chunk_id": "06_Prompt工程::sec0001::chunk000",
+    "source": "06_Prompt工程.md",
+    "page": 1,
+    "text": "Prompt 工程",
+    "hash": "dd2a6e82"
+  },
+  {
+    "chunk_id": "06_Prompt工程::sec0002::chunk000",
+    "source": "06_Prompt工程.md",
+    "page": 2,
+    "text": "什么是 Prompt\nPrompt（提示词）是用户输入给大语言模型的文本，用于引导模型生成期望的输出。Prompt 工程（Prompt Engineering）是设计和优化 Prompt 的技术，目的是让模型更准确地完成任务。",
+    "hash": "cd86ac76"
+  },
+  {
+    "chunk_id": "06_Prompt工程::sec0003::chunk000",
+    "source": "06_Prompt工程.md",
+    "page": 3,
+    "text": "基本技巧\n明确指令：清晰说明要做什么，避免模糊\n提供上下文：给模型足够的背景信息\n指定格式：明确输出格式（如 JSON、Markdown、表格）\n示例引导（Few-shot）：给 1-3 个输入输出示例\n角色设定：让模型扮演某个专家角色",
+    "hash": "77028bfa"
+  },
+  {
+    "chunk_id": "06_Prompt工程::sec0004::chunk000",
+    "source": "06_Prompt工程.md",
+    "page": 4,
+    "text": "进阶技巧\n思维链（Chain-of-Thought, CoT）：让模型\"一步步思考\"问题：xxx\n 让我一步步思考：1. ... 2. ... 3. ...\n 所以答案是 ...\n零样本思维链（Zero-shot CoT）：直接加\"让我们一步步思考\"\n自一致性（Self-Consistency）：让模型生成多个答案投票\nReAct：推理 + 工具调用结合\nPrompt 链：把复杂任务拆成多个子任务，每个子任务用独立 Prompt",
+    "hash": "bbe22798"
+  },
+  {
+    "chunk_id": "06_Prompt工程::sec0005::chunk000",
+    "source": "06_Prompt工程.md",
+    "page": 5,
+    "text": "实用模板\n教学场景：\"你是一位 XX 老师，请用通俗易懂的方式解释 XX，并给出例子\"\n编程场景：\"请写一个 Python 函数实现 XX，要求：1. ... 2. ...\"\n翻译场景：\"把下面的中文翻译成英文，保持专业术语准确\"",
+    "hash": "3678a307"
+  },
+  {
+    "chunk_id": "06_Prompt工程::sec0006::chunk000",
+    "source": "06_Prompt工程.md",
+    "page": 6,
+    "text": "常见错误\n问题太宽泛（\"写一篇文章\"）\n没有约束（没说字数、风格、受众）\n上下文不足\n没有示例",
+    "hash": "15c0ebff"
+  },
+  {
+    "chunk_id": "07_RAG检索增强生成::sec0001::chunk000",
+    "source": "07_RAG检索增强生成.md",
+    "page": 1,
+    "text": "RAG 检索增强生成",
+    "hash": "98c2bff0"
+  },
+  {
+    "chunk_id": "07_RAG检索增强生成::sec0002::chunk000",
+    "source": "07_RAG检索增强生成.md",
+    "page": 2,
+    "text": "什么是 RAG\n检索增强生成（Retrieval-Augmented Generation, RAG）是一种结合信息检索和大模型生成的技术。它先从外部知识库中检索与问题相关的文档片段，再把这些片段作为上下文交给大模型，让模型基于真实材料生成答案。",
+    "hash": "2e8876f5"
+  },
+  {
+    "chunk_id": "07_RAG检索增强生成::sec0003::chunk000",
+    "source": "07_RAG检索增强生成.md",
+    "page": 3,
+    "text": "为什么需要 RAG\n减少幻觉：答案有据可查，不会凭空编造\n知识更新：可以随时更新知识库，无需重新训练模型\n数据隐私：敏感数据可以保留在本地\n可解释性：可以展示答案来源",
+    "hash": "ab2feea8"
+  },
+  {
+    "chunk_id": "07_RAG检索增强生成::sec0004::chunk000",
+    "source": "07_RAG检索增强生成.md",
+    "page": 4,
+    "text": "RAG 流程\nRAG 系统通常包含以下步骤：\n1.文档准备：加载 PDF、DOCX、网页等原始文档\n2.文档切片（Chunking）：把长文档切成适当大小的片段（通常 200-800 字）\n3.向量化（Embedding）：用 Embedding 模型把片段转成向量\n4.入库（Indexing）：把向量存到向量数据库（如 ChromaDB、FAISS、Pinecone）\n5.检索（Retrieval）：用户提问时，把问题也向量化，在库里找最相似的 K 个片段\n6.生成（Generation）：把检索到的片段作为上下文，加上 Prompt 模板，交给大模型生成答案",
+    "hash": "c1084824"
+  },
+  {
+    "chunk_id": "07_RAG检索增强生成::sec0005::chunk000",
+    "source": "07_RAG检索增强生成.md",
+    "page": 5,
+    "text": "关键参数\n切片大小（Chunk Size）：太小丢上下文，太大检索不准\n重叠大小（Overlap）：相邻切片有部分重叠，避免切断完整语义\ntop_k：检索返回的片段数\n相似度阈值：低于此值的片段不送进模型",
+    "hash": "9f05a60d"
+  },
+  {
+    "chunk_id": "07_RAG检索增强生成::sec0006::chunk000",
+    "source": "07_RAG检索增强生成.md",
+    "page": 6,
+    "text": "RAG vs 微调",
+    "hash": "bc224b09"
+  },
+  {
+    "chunk_id": "07_RAG检索增强生成::sec0007::chunk000",
+    "source": "07_RAG检索增强生成.md",
+    "page": 7,
+    "text": "进阶 RAG\nHybrid Search：结合关键词（BM25）和向量检索\nRe-ranking：用更强的模型对初检结果重排\nQuery Rewriting：用 LLM 重写用户问题\nMulti-hop：多跳推理，逐步深入检索",
+    "hash": "d02c17e0"
+  },
+  {
+    "chunk_id": "08_DeepSeek_R1模型::sec0001::chunk000",
+    "source": "08_DeepSeek_R1模型.md",
+    "page": 1,
+    "text": "DeepSeek-R1 模型介绍",
+    "hash": "8862e34b"
+  },
+  {
+    "chunk_id": "08_DeepSeek_R1模型::sec0002::chunk000",
+    "source": "08_DeepSeek_R1模型.md",
+    "page": 2,
+    "text": "模型背景\nDeepSeek-R1 是深度求索（DeepSeek）公司于 2025 年 1 月发布的大语言模型，专门针对推理任务进行了强化学习（RL）训练。模型完全开源，包括技术报告、模型权重和训练数据。",
+    "hash": "92561be6"
+  },
+  {
+    "chunk_id": "08_DeepSeek_R1模型::sec0003::chunk000",
+    "source": "08_DeepSeek_R1模型.md",
+    "page": 3,
+    "text": "模型特点\nDeepSeek-R1 的最大特色是\"思考链\"（Chain-of-Thought, CoT）推理能力。模型在生成最终答案前，会先在<think>...</think>标签内写出一段完整的推理过程，包括：\n- 问题分析\n- 思路拆解\n- 多角度验证\n- 自我纠错\n这种\"先想后答\"的模式让模型在数学、编程、逻辑等任务上表现优异。",
+    "hash": "075f4883"
+  },
+  {
+    "chunk_id": "08_DeepSeek_R1模型::sec0004::chunk000",
+    "source": "08_DeepSeek_R1模型.md",
+    "page": 4,
+    "text": "模型规格\nDeepSeek-R1 提供多种规模：\n-DeepSeek-R1：完整版本，671B 参数（MoE 架构，激活 37B），需要大量 GPU\n-DeepSeek-R1-Distill-Qwen-1.5B：蒸馏自完整版，基于 Qwen-2.5-1.5B\n-DeepSeek-R1-Distill-Qwen-7B：基于 Qwen-2.5-7B（推荐，本项目采用）\n-DeepSeek-R1-Distill-Llama-8B：基于 Llama-3.1-8B\n-DeepSeek-R1-Distill-Qwen-14B / 32B / Llama-70B：更大规模",
+    "hash": "0c792db7"
+  },
+  {
+    "chunk_id": "08_DeepSeek_R1模型::sec0005::chunk000",
+    "source": "08_DeepSeek_R1模型.md",
+    "page": 5,
+    "text": "蒸馏（Distillation）原理\n蒸馏是用大模型（教师）的输出来训练小模型（学生），让学生模型学习教师的推理模式。DeepSeek-R1 的蒸馏版本虽然参数小，但继承了思考链能力，在多个基准测试上接近甚至超过 GPT-4o 等闭源模型。",
+    "hash": "861b0c76"
+  },
+  {
+    "chunk_id": "08_DeepSeek_R1模型::sec0006::chunk000",
+    "source": "08_DeepSeek_R1模型.md",
+    "page": 6,
+    "text": "本地部署\n通过 Ollama 一键运行：\n硬件需求（M 系列 Mac）：\n- 1.5B：8GB 内存即可\n- 7B：16GB 内存（约 5GB 显存）\n- 14B：32GB 内存\n- 32B：64GB 内存",
+    "hash": "86c8fb87"
+  },
+  {
+    "chunk_id": "08_DeepSeek_R1模型::sec0007::chunk000",
+    "source": "08_DeepSeek_R1模型.md",
+    "page": 7,
+    "text": "应用场景\n数学推理、代码生成\n复杂问题分析\n多步推理任务\n教学场景（展示思考过程）",
+    "hash": "17ecb4b7"
+  },
+  {
+    "chunk_id": "08_DeepSeek_R1模型::sec0008::chunk000",
+    "source": "08_DeepSeek_R1模型.md",
+    "page": 8,
+    "text": "思考链输出示例",
+    "hash": "4891f31d"
+  },
+  {
+    "chunk_id": "09_过拟合与正则化::sec0001::chunk000",
+    "source": "09_过拟合与正则化.md",
+    "page": 1,
+    "text": "过拟合与正则化",
+    "hash": "f60070ed"
+  },
+  {
+    "chunk_id": "09_过拟合与正则化::sec0002::chunk000",
+    "source": "09_过拟合与正则化.md",
+    "page": 2,
+    "text": "什么是过拟合\n过拟合（Overfitting）指模型在训练数据上表现很好，但在测试数据/新数据上表现较差的现象。模型\"记住了\"训练集的细节和噪声，而不是学到了泛化规律。",
+    "hash": "f813d2a0"
+  },
+  {
+    "chunk_id": "09_过拟合与正则化::sec0003::chunk000",
+    "source": "09_过拟合与正则化.md",
+    "page": 3,
+    "text": "过拟合的表现\n训练误差持续下降，验证误差先降后升\n模型对训练数据几乎完美预测\n对新数据预测波动大",
+    "hash": "9e962e6a"
+  },
+  {
+    "chunk_id": "09_过拟合与正则化::sec0004::chunk000",
+    "source": "09_过拟合与正则化.md",
+    "page": 4,
+    "text": "欠拟合\n欠拟合（Underfitting）是模型的另一极端——模型在训练和测试数据上都表现较差，通常因为模型太简单或训练不足。",
+    "hash": "6c16150a"
+  },
+  {
+    "chunk_id": "09_过拟合与正则化::sec0005::chunk000",
+    "source": "09_过拟合与正则化.md",
+    "page": 5,
+    "text": "解决过拟合的方法\n更多数据：最有效但成本高\n数据增强：图像旋转裁剪、文本同义词替换\n降低模型复杂度：减少层数/参数\n正则化：\nL1 正则化：$L = L_0 + \\lambda \\sum |w_i|$\nL2 正则化：$L = L_0 + \\lambda \\sum w_i^2$\nDropout：训练时随机让一部分神经元失活\nEarly Stopping：验证误差不再下降时提前停止训练\nBatch Normalization：归一化每层输入\n交叉验证：K 折交叉验证选择模型",
+    "hash": "d07dc91a"
+  },
+  {
+    "chunk_id": "09_过拟合与正则化::sec0006::chunk000",
+    "source": "09_过拟合与正则化.md",
+    "page": 6,
+    "text": "偏差-方差分解\n模型的泛化误差可以分解为：\n- 偏差（Bias）：模型预测值与真实值的偏离，反映欠拟合\n- 方差（Variance）：模型在不同数据集上的波动，反映过拟合\n- 噪声（Noise）：数据本身的不可约误差\n最佳模型是偏差和方差之和最小。",
+    "hash": "c2cb6a28"
+  }
+]

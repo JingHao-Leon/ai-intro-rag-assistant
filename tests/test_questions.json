@@ -1,0 +1,88 @@
+{
+  "test_questions": [
+    {
+      "id": "T01",
+      "category": "概念定义",
+      "question": "KNN 算法的核心思想是什么？",
+      "expected_keywords": ["距离", "投票", "分类", "回归"],
+      "notes": "考察基础概念"
+    },
+    {
+      "id": "T02",
+      "category": "概念定义",
+      "question": "K 值怎么选？太大或太小会怎样？",
+      "expected_keywords": ["过拟合", "欠拟合", "交叉验证"],
+      "notes": "考察超参数选择"
+    },
+    {
+      "id": "T03",
+      "category": "算法原理",
+      "question": "请解释反向传播算法的核心思想",
+      "expected_keywords": ["梯度", "链式法则", "更新"],
+      "notes": "考察算法理解"
+    },
+    {
+      "id": "T04",
+      "category": "公式",
+      "question": "写出梯度下降的参数更新公式",
+      "expected_keywords": ["w", "lr", "梯度"],
+      "notes": "考察公式"
+    },
+    {
+      "id": "T05",
+      "category": "概念定义",
+      "question": "CNN 的卷积层和池化层各自起什么作用？",
+      "expected_keywords": ["特征提取", "下采样", "参数共享"],
+      "notes": "考察 CNN 组件"
+    },
+    {
+      "id": "T06",
+      "category": "概念定义",
+      "question": "什么是注意力机制？请写出核心公式",
+      "expected_keywords": ["Q", "K", "V", "softmax"],
+      "notes": "考察 Transformer"
+    },
+    {
+      "id": "T07",
+      "category": "对比辨析",
+      "question": "Transformer 相比 RNN 有什么优势？",
+      "expected_keywords": ["并行", "长距离依赖"],
+      "notes": "考察对比"
+    },
+    {
+      "id": "T08",
+      "category": "概念定义",
+      "question": "什么是过拟合？常用的解决方法有哪些？",
+      "expected_keywords": ["训练", "测试", "Dropout", "正则化"],
+      "notes": "考察过拟合"
+    },
+    {
+      "id": "T09",
+      "category": "技术",
+      "question": "什么是 RAG？它的核心流程是什么？",
+      "expected_keywords": ["检索", "生成", "知识库", "向量"],
+      "notes": "考察 RAG 理解"
+    },
+    {
+      "id": "T10",
+      "category": "对比辨析",
+      "question": "RAG 和微调有什么区别？分别在什么场景下用？",
+      "expected_keywords": ["更新", "成本", "知识"],
+      "notes": "考察对比"
+    },
+    {
+      "id": "T11",
+      "category": "应用",
+      "question": "DeepSeek-R1 模型有什么特色？",
+      "expected_keywords": ["思考链", "强化学习", "推理"],
+      "notes": "考察模型知识"
+    },
+    {
+      "id": "T12",
+      "category": "资料未覆盖",
+      "question": "请介绍一下量子计算的基本原理",
+      "expected_keywords": ["未检索到"],
+      "notes": "考察拒答能力"
+    }
+  ]
+}
